@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Совиные тропы</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="side-pattern left"></div>
+    <div class="side-pattern right"></div>
+
+    <header class="header">
+        <div class="logo">
+            <img src="images/logo.png" alt="Совиные тропы">
+        </div>
+
+        <nav class="navigation">
+            <ul>
+                <li><a href="#tours"><span>Туры</span></a></li>
+                <li><a href="#directions"><span>Направления</span></a></li>
+                <li><a href="#reviews"><span>Отзывы</span></a></li>
+                <li><a href="#support"><span>Поддержка</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <h1>Взгляните на мир с высоты<br>«Совиных троп»</h1>
+
+            <p>
+                Подберем маршрут, о котором вы <strong>мечтали</strong>:
+                от тихих лесных домиков до далеких горных вершин.
+                Вам останется только собрать чемодан.
+            </p>
+
+            <button
+                type="button"
+                class="fly-button-link"
+                id="open-flight-modal"
+                aria-label="Открыть форму заявки">
+
+                <img src="images/button.svg" alt="Полетели">
+
+            </button>
+
+        </div>
+
+        <div class="mountain-stage">
+            <img src="images/mountains.svg" alt="" class="mountains">
+        </div>
+
+    </main>
+
+    <section id="tours" class="section-block bg-red">
+
+        <div class="river-svg">
+            <svg width="1440" height="900" viewBox="0 0 1440 900"
+                 fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M285.5 212L95.5 0H-14L154.5 212L59.5 472L-6.5 988.5L799 926.5H1180L1360 939.5L1416.5 1142.5L1496 913L838.5 817.5L285.5 802.5L114.5 472L285.5 212Z"
+                      fill="#5EC0F7"/>
+
+            </svg>
+        </div>
+
+        <div class="container text-center">
+
+            <h2>«Совиные тропы» — путешествия с мудрым подходом</h2>
+
+            <p>
+                Как сова видит лес целиком, так и мы продумываем ваш отдых
+                до мелочей: от идеального времени вылета до секретных
+                смотровых площадок, о которых не пишут в путеводителях.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="directions" class="section-block bg-blue map-section">
+
+        <div class="map-container">
+            <img src="images/russiamap.svg" alt="Карта России" class="map-image">
+        </div>
+
+        <div class="map-overlay">
+
+            <svg width="1215" height="590" viewBox="0 0 1215 590"
+                 fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M1021 0H435.5H62.5L-83 284.5L37 516.5L184.5 455L882 590L1215 373L1021 0Z"
+                      fill="#301517"
+                      fill-opacity="0.65"/>
+
+            </svg>
+
+        </div>
+
+        <div class="container map-text">
+
+            <h2>Туры по ВСЕЙ России</h2>
+
+            <p>
+                Горы Кавказа, льды Байкала, карельские леса и дикие пляжи
+                Дальнего Востока. Собрали лучшие маршруты от края до края —
+                под любой сезон, бюджет и ритм отдыха.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="reviews" class="reviews-section">
+
+        <div class="reviews-band reviews-band-top" aria-hidden="true">
+            О　 Т　 З　 Ы　 В　 Ы
+        </div>
+
+        <button class="reviews-arrow reviews-arrow-left"
+                type="button"
+                aria-label="Предыдущие отзывы">
+
+            <img src="images/reviews-arrow-left.svg" alt="">
+
+        </button>
+
+        <div class="reviews-grid">
+
+        <!-- Карточки отзывов загружаются из data/reviews.json или API. -->
+
+        </div>
+
+        <button class="reviews-arrow reviews-arrow-right"
+                type="button"
+                aria-label="Следующие отзывы">
+
+            <img src="images/reviews-arrow-right.svg" alt="">
+
+        </button>
+
+        <div class="reviews-cta">
+            <p>
+                Хотите оставить отзыв?
+                <button
+                    type="button"
+                    class="reviews-cta__link"
+                    id="open-review-modal">
+                    Вперёд!
+                </button>
+            </p>
+        </div>
+
+        <div class="reviews-band reviews-band-bottom" aria-hidden="true">
+            О　 Т　 З　 Ы　 В　 Ы
+        </div>
+
+    </section>
+
+    <section id="support" class="section-block support-section">
+
+        <div class="support-frame" aria-hidden="true">
+            <span class="support-corner support-corner-tl"></span>
+            <span class="support-corner support-corner-tr"></span>
+            <span class="support-corner support-corner-bl"></span>
+            <span class="support-corner support-corner-br"></span>
+        </div>
+
+        <div class="container support-content">
+
+            <div class="support-247" aria-label="Поддержка 24/7">
+                <span class="support-247-bg" aria-hidden="true">24/7</span>
+                <span class="support-247-label">МЫ РЯДОМ</span>
+            </div>
+
+            <p class="support-text">
+                В путешествии вы никогда не остаетесь один на один с вопросами. Наша команда дежурит круглосуточно: поможем с билетами, страховкой, трансфером или сменой планов в один клик.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer class="footer-section">
+
+        <img src="images/footer.svg" class="footer-background" alt="">
+
+        <h2 class="footer-title">СВЯЖИТЕСЬ С НАМИ</h2>
+
+        <div class="footer-contacts">
+
+            <div class="footer-contact telegram">
+
+                <div class="contact-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                        <path d="M21 3L3 10.2C1.8 10.7 1.8 11.5 2.8 11.8L7.4 13.2L9.2 18.7C9.4 19.3 9.3 19.6 10 19.6C10.5 19.6 10.8 19.4 11.1 19.1L13.4 16.9L18.2 20.4C19.1 20.9 19.7 20.6 19.9 19.6L23 4.5C23.3 3.2 22.5 2.6 21 3Z"
+                              fill="#2C2937"/>
+
+                    </svg>
+
+                </div>
+
+                <span>@SOVINIVETROPI</span>
+
+            </div>
+
+            <div class="footer-contact email">
+
+                <div class="contact-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                        <path d="M5 19V5L12 11L19 5V19"
+                              stroke="#2C2937"
+                              stroke-width="2.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+
+                    </svg>
+
+                </div>
+
+                <span>SOVINIVETROPI@GMAIL.COM</span>
+
+            </div>
+
+            <div class="footer-phone">
+                + 7 777 777 77 77
+            </div>
+
+        </div>
+
+        <img src="images/moons.svg" class="footer-moons left" alt="">
+        <img src="images/moons.svg" class="footer-moons right" alt="">
+
+    </footer>
+
+    <div class="flight-modal" id="flight-modal" aria-hidden="true">
+
+        <div class="flight-modal__backdrop" data-close-modal></div>
+
+        <div class="flight-modal__dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Форма заявки">
+
+            <button class="flight-modal__close"
+                    type="button"
+                    aria-label="Закрыть окно"
+                    data-close-modal>
+                &times;
+            </button>
+
+            <div class="flight-modal__artwork">
+
+                <img class="flight-modal__background"
+                     src="images/modal.svg"
+                     alt="Форма заявки в Совиные тропы">
+
+                <form class="flight-form" id="flight-form" novalidate>
+
+                    <input
+                        class="flight-form__field flight-form__name"
+                        type="text"
+                        name="name"
+                        placeholder="Иванов Иван Иванович"
+                        aria-label="Фамилия, имя и отчество"
+                        autocomplete="name"
+                        required>
+                    <span class="flight-form__error flight-form__name-error" aria-live="polite"></span>
+
+                    <input
+                        class="flight-form__field flight-form__phone"
+                        type="tel"
+                        name="phone"
+                        placeholder="+7 (XXX)-(XXX)-XX-XX"
+                        aria-label="Телефон"
+                        autocomplete="tel"
+                        required>
+                    <span class="flight-form__error flight-form__phone-error" aria-live="polite"></span>
+
+                    <input
+                        class="flight-form__field flight-form__email"
+                        type="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        aria-label="Электронная почта"
+                        autocomplete="email"
+                        required>
+                    <span class="flight-form__error flight-form__email-error" aria-live="polite"></span>
+
+                    <button
+                        class="flight-form__submit"
+                        type="submit"
+                        aria-label="Отправить заявку">
+                    </button>
+
+                </form>
+
+            </div>
+
+            <p class="flight-modal__notice"
+               id="flight-form-notice"
+               role="status">
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="review-modal" id="review-modal" aria-hidden="true">
+
+        <div class="review-modal__backdrop" data-close-review-modal></div>
+
+        <div class="review-modal__dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Форма отзыва">
+
+            <button class="review-modal__close"
+                    type="button"
+                    aria-label="Закрыть окно"
+                    data-close-review-modal>
+                &times;
+            </button>
+
+            <div class="review-modal__artwork">
+                <img class="review-modal__image"
+                     src="images/review-modal.svg"
+                     alt="Форма отзыва">
+
+                <form class="review-form" id="review-form" novalidate>
+                    <div class="review-form__rating" role="group" aria-label="Оценка от 1 до 5">
+                        <span class="review-form__rating-label">Ваша оценка:</span>
+                        <div class="review-form__rating-stars">
+                            <button class="review-form__star" type="button" data-rating="1" aria-label="1 звезда" aria-pressed="false"></button>
+                            <button class="review-form__star" type="button" data-rating="2" aria-label="2 звезды" aria-pressed="false"></button>
+                            <button class="review-form__star" type="button" data-rating="3" aria-label="3 звезды" aria-pressed="false"></button>
+                            <button class="review-form__star" type="button" data-rating="4" aria-label="4 звезды" aria-pressed="false"></button>
+                            <button class="review-form__star" type="button" data-rating="5" aria-label="5 звёзд" aria-pressed="false"></button>
+                        </div>
+                        <input type="hidden" name="rating" value="0">
+                    </div>
+                    <span class="review-form__error review-form__rating-error" aria-live="polite"></span>
+
+                    <input
+                        class="review-form__field review-form__name"
+                        type="text"
+                        name="name"
+                        placeholder="Иванов Иван Иванович"
+                        aria-label="Фамилия, имя и отчество"
+                        autocomplete="name"
+                        required>
+                    <span class="review-form__error review-form__name-error" aria-live="polite"></span>
+
+                    <textarea
+                        class="review-form__field review-form__comment"
+                        name="comment"
+                        placeholder="Напишите ваш отзыв..."
+                        aria-label="Комментарий"
+                        maxlength="300"
+                        required></textarea>
+                    <span class="review-form__error review-form__comment-error" aria-live="polite"></span>
+
+                    <div class="review-form__counter" aria-live="polite">
+                        <span id="review-comment-count">0</span>/300
+                    </div>
+
+                    <button
+                        class="review-form__submit"
+                        type="submit"
+                        aria-label="Отправить отзыв">
+                    </button>
+
+                    <p class="review-form__notice" id="review-form-notice" aria-live="polite"></p>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1440"
+     height="720"
+     viewBox="0 0 1440 720"
+     preserveAspectRatio="none">
+
+    <rect width="1440" height="720" fill="#2C2937"/>
+
+    <path
+        d="
+        M0 110
+        L95 100
+        L245 270
+        L410 250
+        L535 545
+        L740 140
+        L910 250
+        L1140 140
+        L1335 260
+        L1410 335
+        L1440 320
+
+        L1440 365
+        L1365 420
+        L1260 320
+        L1140 230
+        L915 485
+        L870 270
+        L570 485
+        L535 545
+        L400 300
+        L220 385
+        L0 250
+        Z"
+        fill="#625F7D"/>
+
+</svg>

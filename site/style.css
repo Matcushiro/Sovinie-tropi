@@ -1,0 +1,1441 @@
+@font-face {
+    font-family: 'Gilroy';
+    src: url('fonts/Gilroy-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('fonts/Gilroy-Bold.woff2') format('woff2');
+    font-weight: 700 900;
+    font-style: normal;
+}
+
+:root {
+    --bg-color: #ffede3;
+    --text-dark: #4a3020;
+    --yellow-dark: #e58b13;
+    --yellow-hover: #efa52f;
+    --brown-dark: #841b12;
+    --blue-bg: #63BCF6;
+    --dark-bg: #2a2a2a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Gilroy', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Боковой узор */
+
+.side-pattern {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: clamp(0px, calc((100vw - 1440px) / 2), 240px);
+    background-image: url("feathers.svg");
+    background-repeat: repeat;
+    background-size: 240px 136px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.side-pattern.left {
+    left: 0;
+}
+
+.side-pattern.right {
+    right: 0;
+}
+
+/* Шапка */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px 85px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo img {
+    width: clamp(180px, 16vw, 260px);
+    height: auto;
+    display: block;
+}
+
+.navigation ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 12px;
+}
+
+.navigation a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 220px;
+    height: 60px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    clip-path: polygon(18% 0, 100% 0, 82% 33%, 100% 100%, 32% 100%, 0 33%);
+    background-color: var(--yellow-dark);
+    transition: 0.25s;
+}
+
+.navigation a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 33%;
+    background-color: var(--brown-dark);
+    clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
+}
+
+.navigation a span {
+    position: relative;
+    z-index: 2;
+    margin-top: 18px;
+    white-space: nowrap;
+}
+
+.navigation a:hover {
+    background-color: var(--yellow-hover);
+}
+
+.navigation a:hover::before {
+    background-color: #5c1a10;
+}
+
+/* Главный экран */
+
+.hero {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 85px;
+    min-height: 920px;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 850px;
+}
+
+.hero-content h1 {
+    color: #321b1b;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    color: #683b38;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.4;
+    max-width: 750px;
+    margin-bottom: 40px;
+}
+
+.hero-content p strong {
+    color: #351a1a;
+    font-weight: 800;
+}
+
+/* Кнопка «Полетели» */
+
+.fly-button-link {
+    display: block;
+    width: clamp(300px, 32vw, 440px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.25s ease;
+}
+
+.fly-button-link:hover {
+    transform: scale(1.03);
+}
+
+.fly-button-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Горы */
+
+.mountain-stage {
+    position: absolute;
+    top: 48px;
+    left: 850px;
+    transform: translateX(-50%);
+    width: 1895.48px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mountains {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+}
+
+/* Красный блок */
+
+.bg-red {
+    position: relative;
+    background-color: #a82210;
+    color: #ffede3;
+    clip-path: none;
+    margin-top: 0;
+    padding: 150px 20px;
+}
+
+.river-svg {
+    position: absolute;
+    top: 0px;
+    left: 45%;
+    transform: translateX(-50%);
+    width: 1440px;
+    z-index: 2;
+    pointer-events: none;
+    min-width: 1815px;
+}
+
+.river-svg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.bg-red .container {
+    text-align: right;
+    position: relative;
+    z-index: 3;
+}
+
+.bg-red::before {
+    display: none;
+}
+
+/* Голубой блок */
+
+.bg-blue.map-section {
+    background-color: var(--blue-bg);
+    color: #ffffff;
+    position: relative;
+    margin-top: 0;
+    padding: 80px 20px 100px;
+}
+
+.section-block {
+    padding: 450px 20px;
+    position: relative;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section-block h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.section-block p {
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Карта */
+
+.map-container {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.map-image {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    opacity: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.map-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 700px;
+}
+
+.map-container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.map-image {
+    display: block;
+    width: 100%;
+    max-width: 1400px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.map-overlay {
+    position: absolute;
+    top: 60%;
+    left: 49%;
+    transform: translate(-50%, -50%);
+    width: 1400px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.map-overlay svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-text {
+    position: absolute;
+    text-align: left;
+    top: 50%;
+    left: 50%;
+    transform: translate(-68%, -50%);
+    width: 900px;
+    z-index: 3;
+    color: white;
+}
+
+.map-text h2 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.map-text p {
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+/* Блок отзывов */
+
+/* Блок отзывов */
+
+.reviews-section {
+    position: relative;
+    width: 100%;
+    min-height: 1100px;
+    padding: 80px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffede3;
+    color: #3b1012;
+}
+
+/* Красные плашки */
+
+.reviews-section::before,
+.reviews-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: #7c1c15;
+    z-index: 1;
+}
+
+.reviews-section::before {
+    top: 0;
+}
+
+.reviews-section::after {
+    bottom: 0;
+}
+
+/* Бежевые полосы с надписью */
+
+.reviews-band {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #dfbda9;
+    color: #fff0e7;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    z-index: 2;
+}
+
+.reviews-band-top {
+    top: 80px;
+}
+
+.reviews-band-bottom {
+    bottom: 80px;
+}
+
+/* Контейнер отзывов */
+
+.reviews-container {
+    position: relative;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 42px;
+    z-index: 3;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 84px) / 4);
+    gap: 10px;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.reviews-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.review-card {
+    min-width: 0;
+    scroll-snap-align: start;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Плашка для добавления отзыва */
+
+.reviews-cta {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 100%;
+    min-height: 65px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7c1c15;
+    text-align: center;
+}
+
+.reviews-cta p {
+    margin: 0;
+    color: #fff0e7;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.reviews-cta__link {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--yellow-dark);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.reviews-cta__link:hover {
+    color: var(--yellow-hover);
+}
+
+/* Стрелки отзывов */
+
+.reviews-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    transform: translateY(-50%);
+    width: 93px;
+    height: 57px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.reviews-arrow img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.reviews-arrow-left {
+    left: -5px;
+}
+
+.reviews-arrow-right {
+    right: -5px;
+}
+
+.reviews-arrow-right img {
+    transform: scaleX(-1);
+}
+
+.reviews-arrow:hover {
+    opacity: 0.8;
+}
+
+/* Поддержка */
+
+#support.support-section {
+    position: relative;
+    background-color: #7c1c15;
+    color: #ffffff;
+    padding: 300px 30px 330px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Декоративная рамка */
+
+.support-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(1500px, 88vw);
+    height: min(700px, 68vw);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.support-corner {
+    position: absolute;
+    width: clamp(77px, 8vw, 166px);
+    height: clamp(77px, 8vw, 166px);
+    display: block;
+}
+
+.support-corner-tl {
+    top: 0;
+    left: 0;
+    background: #f59e0b;
+    clip-path: polygon(0 0, 100% 0, 88% 22%, 26% 22%, 26% 100%, 0 100%);
+}
+
+.support-corner-tr {
+    top: 0;
+    right: 0;
+    background: #541515;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 78% 100%, 78% 26%, 8% 12%);
+}
+
+.support-corner-bl {
+    bottom: 0;
+    left: 0;
+    background: #c83e1b;
+    clip-path: polygon(0 0, 22% 0, 24% 72%, 96% 88%, 100% 100%, 0 100%);
+}
+
+.support-corner-br {
+    bottom: 0;
+    right: 0;
+    background: #541515;
+    clip-path: polygon(0 100%, 100% 100%, 100% 28%, 82% 30%, 80% 82%, 0 88%);
+}
+
+/* Основное содержимое */
+
+.support-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Надпись 24/7 */
+
+.support-247 {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    line-height: 1;
+}
+
+.support-247-bg {
+    font-size: clamp(90px, 12vw, 148px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #541515;
+    user-select: none;
+    display: block;
+}
+
+.support-247-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Текст поддержки */
+
+.support-text {
+    font-size: clamp(14px, 1.5vw, 18px);
+    line-height: 1.55;
+    font-weight: 600;
+    color: #ffede3;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.support-content {
+    transform: scale(1.40);
+    transform-origin: center;
+}
+
+.support-content h2 {
+    font-size: 42px;
+}
+
+.support-text {
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+.support-247 {
+    transform: scale(1.15);
+}
+
+.support-frame {
+    padding: 150px;
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    #support.support-section {
+        padding: 130px 20px 150px;
+    }
+
+    .support-frame {
+        width: 150vw;
+        height: 150vw;
+    }
+
+    .support-247 {
+        margin-bottom: 50px;
+    }
+
+    .support-247-label {
+        letter-spacing: 1px;
+    }
+
+    .support-text {
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+}
+
+/* Подвал */
+
+.footer-section {
+    width: 100%;
+    height: 800px;
+    position: relative;
+    background: #2C2937;
+    overflow: hidden;
+    margin-top: 0;
+    color: #7CDCFF;
+}
+
+.footer-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+}
+
+.footer-title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 800;
+    color: #7CDCFF;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.footer-contacts {
+    position: absolute;
+    left: 16.7%;
+    right: 18%;
+    bottom: 55px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    row-gap: 22px;
+    align-items: center;
+}
+
+.footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #7CDCFF;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.contact-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: #7CDCFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.footer-phone {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    color: #7CDCFF;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.footer-moons {
+    position: absolute;
+    bottom: 0;
+    width: 280px;
+    height: 280px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.footer-moons.left {
+    left: 0;
+}
+
+.footer-moons.right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* Затемнение фона */
+
+.flight-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.flight-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.flight-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 12, 14, 0.78);
+}
+
+/* Контейнер окна */
+
+.flight-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1100px);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+}
+
+/* Кнопка закрытия */
+
+.flight-modal__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #3B1012;
+    color: #FFE9DC;
+    font: 32px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+/* SVG-макет */
+
+.flight-modal__artwork {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1463 / 742;
+}
+
+.flight-modal__background {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Форма */
+
+.flight-form {
+    position: absolute;
+    inset: 0;
+}
+
+/* Поля ввода */
+
+.flight-form__field {
+    position: absolute;
+    left: 22.8%;
+    width: 54.5%;
+    height: 7.68%;
+    padding: 0 2.2%;
+    border: 0;
+    outline: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #FFE9DC;
+    font: 500 clamp(12px, 1.5vw, 20px)/1.2 'Gilroy', sans-serif;
+}
+
+.flight-form__field::placeholder {
+    color: rgba(255, 237, 227, 0.8);
+    opacity: 0.4;
+}
+
+.flight-form__field:focus {
+    box-shadow: inset 0 0 0 2px #E27F13;
+}
+
+/* Положение полей */
+
+.flight-form__name {
+    top: 44.28%;
+}
+
+.flight-form__phone {
+    top: 58.03%;
+}
+
+.flight-form__email {
+    top: 71.78%;
+}
+
+/* Кнопка отправки */
+
+.flight-form__submit {
+    position: absolute;
+    left: 22.7%;
+    top: 81.7%;
+    width: 54.7%;
+    height: 10.8%;
+    border: 0;
+    border-radius: 25px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Сообщение под формой */
+
+.flight-modal__notice {
+    min-height: 1.4em;
+    margin: 8px 0 0;
+    color: #FFE9DC;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* Модальное окно отзыва — по тому же принципу, что и flight-modal */
+
+.review-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.review-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.review-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 12, 14, 0.78);
+}
+
+.review-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1100px);
+    max-height: calc(100vh - 48px);
+}
+
+.review-modal__artwork {
+    position: relative;
+    width: 100%;
+}
+
+.review-modal__image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Поля формы отзыва располагаются поверх изображения */
+.review-form {
+    position: absolute;
+    inset: 0;
+}
+
+.review-form__field {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    padding: 0 2%;
+    border: 0;
+    outline: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #FFE9DC;
+    font: 500 clamp(12px, 1.35vw, 19px)/1.3 'Gilroy', sans-serif;
+    box-sizing: border-box;
+}
+
+.review-form__field::placeholder {
+    color: rgba(255, 237, 227, 0.75);
+    opacity: 0.65;
+}
+
+.review-form__field:focus {
+    box-shadow: inset 0 0 0 2px #E27F13;
+}
+
+.review-form__name {
+    /* Совмещено с верхним полем на SVG-макете */
+    left: 22.75%;
+    top: 51.8%;
+    width: 54.7%;
+    height: 8%;
+}
+
+.review-form__comment {
+    /* Совмещено с большим полем комментария на SVG-макете */
+    left: 22.75%;
+    top: 64.8%;
+    width: 54.7%;
+    height: 16.3%;
+    padding-top: 1.5%;
+    resize: none;
+}
+
+.review-form__counter {
+    position: absolute;
+    top: 78.5%;
+    right: 22.75%;
+    color: #FFE9DC;
+    font: 500 clamp(10px, 1vw, 14px)/1.2 'Gilroy', sans-serif;
+}
+
+.review-form__submit {
+    position: absolute;
+    left: 22.75%;
+    top: 82.5%;
+    width: 54.7%;
+    height: 11%;
+    border: 0;
+    border-radius: 24px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.review-form__notice {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 93%;
+    margin: 0;
+    color: #FFE9DC;
+    text-align: center;
+    font: 500 13px/1.2 'Gilroy', sans-serif;
+}
+
+.review-modal__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #3B1012;
+    color: #FFE9DC;
+    font: 32px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+/* Блокировка прокрутки страницы */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+
+
+/* Планшеты */
+
+@media (max-width: 1024px) {
+
+    .header {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 30px;
+    }
+
+    .navigation ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navigation a {
+        width: 180px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 40px 20px;
+        min-height: 700px;
+    }
+
+    .mountain-stage {
+        top: 50px;
+        width: 1300px;
+    }
+
+    .fly-button-link {
+        margin: 0 auto;
+    }
+
+    .reviews-section {
+        min-height: 850px;
+        padding: 200px 20px;
+    }
+
+    .reviews-grid {
+        grid-auto-columns: calc((100% - 28px) / 2);
+    }
+
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 20px;
+    }
+
+    .logo {
+        margin: 0 auto;
+    }
+
+    .navigation ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .navigation a {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 20px;
+        min-height: auto;
+        padding-bottom: 300px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+        text-align: center;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .fly-button-link {
+        margin: 0 auto;
+    }
+
+    .mountain-stage {
+        top: auto;
+        bottom: -50px;
+        width: 900px;
+    }
+
+    .blue-river-bg {
+        display: none;
+    }
+
+    .bg-red {
+        clip-path: none;
+        background-color: var(--brown-dark);
+        margin-top: 0;
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .bg-red::before {
+        display: none;
+    }
+
+    .bg-blue.map-section {
+        margin-top: 0;
+    }
+
+}
+
+/* Адаптация карты */
+
+@media (max-width: 768px) {
+
+    .map-text {
+        width: 90%;
+        transform: translate(-50%, -50%);
+        left: 50%;
+    }
+
+    .map-text h2 {
+        font-size: 32px;
+    }
+
+    .map-text p {
+        font-size: 18px;
+    }
+
+}
+
+/* Адаптация отзывов для телефонов */
+
+@media (max-width: 600px) {
+
+    .reviews-section {
+        min-height: 850px;
+        padding: 145px 12px;
+        gap: 30px;
+    }
+
+    .reviews-band {
+        height: 55px;
+        font-size: 28px;
+        letter-spacing: 4px;
+    }
+
+    .reviews-band-top {
+        top: 55px;
+    }
+
+    .reviews-band-bottom {
+        bottom: 55px;
+    }
+
+    .reviews-container {
+        padding: 0 30px;
+    }
+
+    .reviews-grid {
+        grid-auto-columns: 100%;
+        gap: 30px;
+    }
+
+    .reviews-cta {
+        width: calc(100% + 24px);
+        min-height: 75px;
+        padding: 15px 10px;
+        margin-top: 0;
+    }
+
+    .reviews-cta p {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    .reviews-arrow {
+        width: 55px;
+        height: auto;
+    }
+
+    .flight-modal {
+        padding: 12px;
+    }
+
+    .flight-modal__dialog {
+        max-height: calc(100vh - 24px);
+    }
+
+    .flight-modal__close {
+        top: 2px;
+        right: 2px;
+        width: 30px;
+        height: 30px;
+        font-size: 24px;
+    }
+
+    .flight-form__field {
+        padding: 0 1.5%;
+        border-radius: 5px;
+    }
+
+}
+
+/* Встроенные сообщения об ошибках форм */
+.flight-form__error,
+.review-form__error {
+    position: absolute;
+    z-index: 3;
+    display: block;
+    color: #ffb2a5;
+    font: 600 clamp(9px, 0.9vw, 13px)/1.1 'Gilroy', sans-serif;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.flight-form__error:empty,
+.review-form__error:empty {
+    display: none;
+}
+
+.flight-form__field.has-error,
+.review-form__field.has-error {
+    box-shadow: inset 0 0 0 2px #ff7568;
+}
+
+.flight-form__name-error {
+    left: 23%;
+    top: 52.1%;
+    width: 54%;
+}
+
+.flight-form__phone-error {
+    left: 23%;
+    top: 65.8%;
+    width: 54%;
+}
+
+.flight-form__email-error {
+    left: 23%;
+    top: 79.5%;
+    width: 54%;
+}
+
+.review-form__name-error {
+    left: 23%;
+    top: 59.8%;
+    width: 54%;
+}
+
+.review-form__comment-error {
+    left: 23%;
+    top: 78.1%;
+    width: 54%;
+}
+
+
+/* Выбор рейтинга в модальном окне отзыва */
+.review-form__rating {
+    position: absolute;
+    top: 39.5%;
+    left: 22.75%;
+    width: 54.7%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #FFE9DC;
+    font: 600 clamp(11px, 1.15vw, 16px)/1.2 'Gilroy', sans-serif;
+}
+
+.review-form__rating-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3px, 0.6vw, 9px);
+}
+
+.review-form__star {
+    display: grid;
+    place-items: center;
+    width: clamp(27px, 3.2vw, 44px);
+    height: clamp(27px, 3.2vw, 44px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.review-form__star-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.review-form__star:focus-visible {
+    outline: 2px solid #E27F13;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+.review-form__star.is-preview .review-form__star-icon,
+.review-form__star.is-selected .review-form__star-icon {
+    filter: drop-shadow(0 0 2px rgba(226, 127, 19, 0.45));
+}
+
+.review-form__rating-error {
+    left: 23%;
+    top: 48.2%;
+    width: 54%;
+    text-align: center;
+}
+
+.review-stars {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: fit-content;
+    margin: 0 auto 10px;
+}
+
+.review-stars__star {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+}
