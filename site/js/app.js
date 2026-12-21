@@ -13,6 +13,21 @@ document.addEventListener('DOMContentLoaded', function () {
     const flightForm = document.getElementById('flight-form');
     let previousFocus = null;
 
+    function formatPhone(value) {
+        if (!value.trim()) return '';
+        let digits = value.replace(/\D/g, '');
+        if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+        if (!digits.startsWith('7')) digits = '7' + digits;
+        digits = digits.slice(0, 11);
+
+        let result = '+7';
+        if (digits.length > 1) result += ' (' + digits.slice(1, 4);
+        if (digits.length >= 4) result += ') ' + digits.slice(4, 7);
+        if (digits.length >= 7) result += '-' + digits.slice(7, 9);
+        if (digits.length >= 9) result += '-' + digits.slice(9, 11);
+        return result;
+    }
+
     function getDemoReviews() {
         try { return JSON.parse(localStorage.getItem(config.REVIEWS_STORAGE_KEY) || '[]'); }
         catch (error) { return []; }
@@ -192,6 +207,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const flightNotice = document.getElementById('flight-form-notice');
         const flightSubmit = flightForm.querySelector('.flight-form__submit');
         clearFieldErrorOnInput(flightForm, fields);
+
+        const phoneInput = flightForm.querySelector('[name="phone"]');
+        phoneInput.addEventListener('input', () => {
+            phoneInput.value = formatPhone(phoneInput.value);
+        });
 
         flightForm.addEventListener('submit', async function (event) {
             event.preventDefault(); let valid = true;
